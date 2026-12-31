@@ -41,7 +41,15 @@ function show(id){['step-role','step-phone','step-location','dashboard'].forEach
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('active',x===b));$('continue-role').disabled=false});
 $('continue-role').onclick=()=>show('step-phone');
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show('step-'+b.dataset.back));
-$('send-otp').onclick=()=>{let p=$('phone').value.trim();if(!/^[6-9]\\d{9}$/.test(p)){$('phone-error').textContent='Enter a valid 10-digit Indian mobile number.';return}$('phone-error').textContent='';$('otp-area').classList.remove('hidden')};
+$('send-otp').onclick=()=>{
+  let p=$('phone').value.trim();
+  if(!/^[6-9]\d{9}$/.test(p)){
+    $('phone-error').textContent='Enter a valid 10-digit Indian mobile number.';
+    return;
+  }
+  $('phone-error').textContent='';
+  $('otp-area').classList.remove('hidden');
+};
 $('verify').onclick=()=>{if($('otp').value.trim()!=='482916'){$('phone-error').textContent='Incorrect demo OTP. Try 482916.';return}show('step-location')};
 $('finish').onclick=()=>{let city=$('city').value.trim(),area=$('area').value.trim();if(!city||!area){$('loc-error').textContent='Please enter both city and area.';return}locationData={city,area};$('welcome').textContent=role==='teacher'?'Teacher dashboard':'Student dashboard';$('where').textContent='📍 '+area+', '+city;$('student-view').classList.toggle('hidden',role!=='student');$('teacher-view').classList.toggle('hidden',role!=='teacher');show('dashboard')};
 function getProfiles(){try{return JSON.parse(localStorage.getItem('tc_profiles')||'[]')}catch(e){return []}}
